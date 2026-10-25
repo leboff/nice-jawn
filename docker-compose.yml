@@ -13,6 +13,10 @@ services:
       NJ_EVENING: ${NJ_EVENING:-20:31}
       NJ_DRY_RUN: ${NJ_DRY_RUN:-1}
       NJ_REPLIES: ${NJ_REPLIES:-dry}   # live | dry | off: answer @mentions with the live score
+      NJ_LLM: ${NJ_LLM:-off}           # live | dry | off: LLM-written reply text (facts-checked, template fallback)
+      NJ_LLM_KEY: ${NJ_LLM_KEY:-}
+      NJ_LLM_URL: ${NJ_LLM_URL:-https://cliproxyapi.home.leboff.co/v1}
+      NJ_LLM_MODEL: ${NJ_LLM_MODEL:-claude/claude-haiku-5-5}
     volumes:
       - nice-jawn-state:/data
 volumes:
