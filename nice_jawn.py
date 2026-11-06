@@ -571,7 +571,7 @@ def recap_card(d):
         g.rounded_rectangle((bar_x, y + 6, bar_x + bar_w * frac, y + 22), radius=8, fill=bc)
         g.text((W - M, y), f"{n['score']:.1f}" + (" ☂" if n.get("rain") else ""), font=f, fill=colr, anchor="ra")
         y += 34
-    g.text((M, Hh - 14), "Measured from a South Philly rooftop, 8am–8pm · rain caps a day at 35 · bars zoomed to these five",
+    g.text((M, Hh - 14), "Measured from a South Philly rooftop, 8am–8pm · rain tops a day out at 85 · bars zoomed to these five",
            font=font(16), fill=MUTED, anchor="lb")
     buf = io.BytesIO()
     im.save(buf, "PNG", optimize=True)
