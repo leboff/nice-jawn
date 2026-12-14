@@ -371,7 +371,7 @@ def now_text(d):
     t, i = d["at"], d["inputs"]
     lines = [f"Right now in {PLACE} ({clock(t)}): {d['score']}/100, {d['word']}."]
     if d["why"].startswith("Raining"):
-        lines.append("Raining, so it's capped.")
+        lines.append("Raining, so it's docked (more for harder rain).")
     bits = []
     if i.get("feels_f") is not None:
         bits.append(f"feels {round(i['feels_f'])}°")
@@ -536,8 +536,6 @@ def recap_card(d):
         else:
             colr = tuple(int(v + (b - v) * 0.62) for v, b in zip(col(i * 2 + 1), BG))
         g.rounded_rectangle((x0 + i * bw + 1.5, base - h, x0 + (i + 1) * bw - 1.5, base), radius=3, fill=colr)
-        if i == 17 and c == peak:           # the 34-36 bin: every rainy day is capped at 35
-            g.text((x0 + (i + 1) * bw + 8, base - h + 2), "rain days", font=font(17), fill=MUTED, anchor="la")
     g.line([(x0, base + 1), (x1, base + 1)], fill=TRACK, width=2)
     for v in (0, 25, 50, 75, 100):
         g.text((x0 + (x1 - x0) * v / 100, base + 8), str(v), font=font(18), fill=MUTED,
